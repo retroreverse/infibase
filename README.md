@@ -27,3 +27,15 @@ python3 build.py --target utils  # support utilities only
 ```
 
 Original per-target handoff and recovery notes are preserved in `dos/`, `nt/`, `utils/`, or `docs/`.
+
+## Known Original Bugs & DOS/NT Divergences (For Future Light-Patch Pass)
+
+> Kept verbatim in this repository to preserve byte-exactness (`cmp -s` exit 0). Planned for cleanup in a future light-patch branch.
+
+- **DOS→NT uppercase type macros / search-and-replace artifacts:** Uses `CHAR, INT, LONG, SHORT, UCHAR, UINT, ULONG, USHORT` (often from lazy DOS 16-bit `int`/`long` → NT Win32 search-and-replace porting).
+- **Documented match-only forms, quirks & divergences (from original handoff/recovery docs):**
+  - *Files:*
+    - On the BBS with one particular registration number, the global command `/getem` shows anybody the Sysop's password.
+    - An unregistered copy deletes every ad each time it starts.
+    - `card_number_ok` always accepts one built-in number. `card_is_valid`, which checks the expiry date, is never called.
+
